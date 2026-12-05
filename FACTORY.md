@@ -1,12 +1,14 @@
 # FACTORY.md
 
-## Factory Name: [ISI NAMA FACTORY KAMU]
+## Factory Name: GENIOS Guardian - BAND Dark Factory
 
 ## Model Strategy - Small Model Category
-- Model: [Nama + versi model kecil, contoh: Qwen kecil / Gemma kecil / Llama kecil]
-- Access: API / Local
-- Provider: [Nama provider API]
-- Why small model: Low cost, low compute, stable for small work items. Quality comes from clear mandates, small tasks, and strict review, not from model size.
+- Model: Gemma 3 12B
+- Maker: Google
+- Parameters: 12B - Small open-weight model
+- Access: API
+- Provider: [ISI: Google AI Studio / Groq / OpenRouter - pilih 1]
+- Why small model: Low cost, low compute, stable for small work items. Quality comes from clear mandates, small tasks, and strict review, not from model size. One model is reused for all 3 seats to keep cost and carbon low.
 
 ## Seats
 1. Architect - planning + breakdown
@@ -25,4 +27,6 @@
 - No API keys in repo. Use environment variables.
 
 ## Reused Tools
-- List here what you reused: open-source libraries, models, your own earlier tools.
+- BAND Desktop
+- Gemma 3 12B via API
+- Open-source libraries as needed for the task, listed in the project README at submission time.
