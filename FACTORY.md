@@ -3,12 +3,12 @@
 ## Factory Name: GENIOS Guardian - BAND Dark Factory
 
 ## Model Strategy - Small Model Category
-- Model: Gemma 3 12B
-- Maker: Google
-- Parameters: 12B - Small open-weight model
+- Model: Llama 3.1 8B
+- Maker: Meta
+- Parameters: 8B - Small open-weight model
 - Access: API
-- Provider: [ISI: Google AI Studio / Groq / OpenRouter - pilih 1]
-- Why small model: Low cost, low compute, stable for small work items. Quality comes from clear mandates, small tasks, and strict review, not from model size. One model is reused for all 3 seats to keep cost and carbon low.
+- Provider: Groq
+- Why small model: Low cost, low compute, low latency, stable for small work items. Quality comes from clear mandates, small tasks, and strict review, not from model size. One Meta model is reused for all 3 seats to keep cost and energy low.
 
 ## Seats
 1. Architect - planning + breakdown
@@ -28,5 +28,5 @@
 
 ## Reused Tools
 - BAND Desktop
-- Gemma 3 12B via API
+- Meta Llama 3.1 8B via Groq API
 - Open-source libraries as needed for the task, listed in the project README at submission time.
