@@ -1,0 +1,9 @@
+{
+  "room": "room-1",
+  "dispatch": 1,
+  "stage": 1,
+  "work_item": "create-room-state",
+  "status": "Done",
+  "acceptance": "room.json exists, has room/dispatch/stage, no credential",
+  "credentials": []
+}
