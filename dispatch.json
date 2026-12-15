@@ -1,0 +1,14 @@
+{
+  "job_id": "dispatch-001",
+  "work_item": "create-dispatch-state",
+  "depends_on": "create-room-state",
+  "roles": {
+    "architect": "define dispatch fields",
+    "builder": "write dispatch.py",
+    "checker": "validate dispatch.json"
+  },
+  "acceptance": "dispatch.json has job_id, work_item, roles, acceptance, no credential",
+  "status": "Done",
+  "source_room_status": "Done",
+  "credentials": []
+}
