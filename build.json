@@ -1,0 +1,12 @@
+{
+  "build_id": "build-001",
+  "job_id": "dispatch-001",
+  "work_item": "create-dispatch-state",
+  "depends_on": "dispatch-001",
+  "artifact": "dispatch.json validated + room.json validated",
+  "acceptance": "build.json has build_id, job_id, artifact, acceptance, no credential",
+  "status": "Done",
+  "source_dispatch_status": "Done",
+  "source_room_status": "Done",
+  "credentials": []
+}
