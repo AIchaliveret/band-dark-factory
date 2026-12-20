@@ -38,3 +38,11 @@ Podcast gratis. Penghasilan dari langganan maskot per bulan:
 PLAN READY FOR CHECKER
 Architect dan Builder Band gagal runtime: antigravity tidak terinstall.
 Plan ditulis manual, menunggu Checker atau pemeriksaan manual.
+
+## Layar Publish, kamera penyiar, HUD
+- Mode Layar Publish: panel hilang, hanya panggung yang tampil dan tertangkap REC. Pintas F dan R.
+- Kamera Penyiar: wajah penyiar tampil lingkaran emas, maskot di kanan.
+- HUD Fullscreen Penyiar: penyiar memenuhi layar, grafik chart dan harga meniban, kotak report 01 Teori, 02 Observasi, 03 Opini semi transparan, maskot meniban kanan bawah, ticker dan disclaimer tetap tampil.
+- Sistem pengguna: pemirsa install PWA di HP atau laptop, siaran promosi sendiri seperti TikTok Live, room publik, tamu bicara bersama, teruskan RTMP ke TikTok dan sosmed, terhubung Podcast Master yang memantau semua room tanpa harus hadir.
+- Tugas sistem dan HUD sudah dikirim ke agents di Band, Architect, Builder, Checker. Hari Minggu tidak ada aktivitas session, besok baru aktif.
+- Kendala tersisa: gerakan tangan kaki maskot belum engsel asli, fullscreen masih melebar landscape belum tegak 9:16 di tengah, custom foto masih berlatar.

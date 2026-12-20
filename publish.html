@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIRA MID - Publish</title>
+<style>
+body{margin:0;background:#111;color:#fff;font-family:Arial,sans-serif;display:flex;gap:16px;justify-content:center;padding:12px;box-sizing:border-box}
+#stage{position:relative;width:min(430px,94vw,calc((100vh - 24px) * 9 / 16));aspect-ratio:9/16;background:linear-gradient(#1b2340,#0b0f1e);border-radius:18px;overflow:hidden;flex:none}
+header{padding:16px;background:rgba(0,0,0,.35)}
+header h1{margin:0;font-size:26px;letter-spacing:1px}
+header p{margin:4px 0 0;color:#ffd54a;font-weight:bold}
+#price{font-size:34px;font-weight:bold;padding:12px 16px 0}
+#sim{padding:0 16px;color:#9fb3ff;font-size:12px}
+canvas{width:100%;height:300px;display:block}
+#levels{padding:8px 16px;line-height:1.7;font-size:15px}
+#ticker{position:absolute;left:0;right:0;bottom:92px;background:#ffd54a;color:#111;font-weight:bold;padding:8px 0;overflow:hidden;white-space:nowrap}
+#ticker span{display:inline-block;padding-left:100%;animation:jalanTeks 14s linear infinite}
+@keyframes jalanTeks{to{transform:translateX(-100%)}}
+#mascot{position:absolute;right:10px;bottom:132px;width:101px;text-align:center}
+#mascot img{width:100%;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+#mascotLabel{display:none;font-size:12px;margin-top:2px;background:rgba(0,0,0,.6);border-radius:8px;padding:5px;line-height:1.4}
+.gerak-jalan{animation:gJalan .55s ease-in-out infinite}
+@keyframes gJalan{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.gerak-lambai{transform-origin:50% 92%;animation:gLambai 1s ease-in-out infinite}
+@keyframes gLambai{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.gerak-dua{transform-origin:50% 92%;animation:gDua .7s ease-in-out infinite}
+@keyframes gDua{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+.gerak-joget{transform-origin:50% 92%;animation:gJoget 1.6s ease-in-out infinite}
+@keyframes gJoget{0%{transform:translateX(-9px) rotate(-6deg)}25%{transform:translateX(9px) rotate(6deg)}50%{transform:translateY(-20px) scale(1.04)}75%{transform:translateX(9px) rotate(6deg) translateY(-4px)}100%{transform:translateX(-9px) rotate(-6deg)}}
+#disclaimer{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;font-size:12px;line-height:1.45;background:rgba(0,0,0,.65)}
+#panel{width:310px;background:#1c1c1c;border-radius:14px;padding:16px;height:fit-content}
+#panel label{display:block;margin:14px 0 6px;font-weight:bold}
+#panel input[type=text],#panel select,#panel input[type=file]{width:100%;padding:10px;box-sizing:border-box;border-radius:8px;border:0}
+#recBtn{width:100%;margin-top:16px;padding:14px;border:0;border-radius:10px;background:#d32f2f;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
+#recBtn:disabled{background:#555;cursor:not-allowed}
+.small{font-size:13px;line-height:1.5;color:#ccc}
+body.siaran{padding:0;background:#000}body.siaran #panel{display:none}body.siaran{align-items:center}body.siaran #stage{width:min(100vw,56.25vh);height:min(100vh,177.78vw);border-radius:0;margin:auto}
+#camBox{position:absolute;left:12px;bottom:150px;width:96px;height:96px;border-radius:50%;overflow:hidden;border:3px solid #ffd54a;display:none;background:#000}#camBox video{width:100%;height:100%;object-fit:cover}
+#hudReport{position:absolute;left:10px;right:10px;bottom:138px;display:none;grid-template-columns:1fr 1fr 1fr;gap:8px;z-index:4}
+#hudReport div{border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.45);padding:8px;font-size:11px;line-height:1.45}
+#hudReport b{display:block;font-size:12px;letter-spacing:1px;margin-bottom:4px}
+body.hud #camBox{left:0;top:0;width:100%;height:100%;border-radius:0;border:0;z-index:0}
+body.hud header,body.hud #price,body.hud #sim{position:relative;z-index:3;text-shadow:0 2px 6px #000}
+body.hud #chart{position:absolute;left:0;top:150px;width:100%;height:250px;z-index:2;opacity:.92;filter:drop-shadow(0 2px 4px #000)}
+body.hud #levels{position:absolute;left:16px;bottom:300px;z-index:3;text-shadow:0 2px 6px #000}
+body.hud #mascot{z-index:5;bottom:250px}
+body.hud #hudReport{display:grid}
+body.hud #ticker{z-index:6}
+body.hud #disclaimer{z-index:6}
+@media(max-width:820px){body{flex-direction:column;align-items:center}#panel{width:min(430px,94vw)}}
+</style>
+</head>
+<body>
+<div id="stage">
+<header><h1>VIRA MID</h1><p>XAUUSD LIVE</p></header>
+<div id="price">2650.00</div>
+<div id="sim">DATA SIMULASI - nanti disambung hasil Halaman 1-2</div>
+<canvas id="chart" width="540" height="360"></canvas>
+<div id="levels">Resistance: <b id="res">2662.50</b><br>Support: <b id="sup">2638.20</b><br>Kalender: cek rilis USD berikutnya</div>
+<div id="mascot"><img id="mascotImg" src="mascots/mascot-vira-sweater.png" alt="Maskot VIRA MID"><div id="mascotLabel"></div></div>
+<div id="camBox"><video id="camVideo" autoplay muted playsinline></video></div>
+<div id="hudReport">
+<div><b>01 - TEORI</b><span id="hudTeori">Tren dibaca dari struktur harga dan kalender rilis USD.</span></div>
+<div><b>02 - OBSERVASI</b><span id="hudObs">Menunggu data harga.</span></div>
+<div><b>03 - OPINI</b><span id="hudOpini">Tunggu konfirmasi, disiplin risiko, bukan ajakan transaksi.</span></div>
+</div><div id="ticker"><span id="tickerText">Selamat datang di VIRA MID - observasi XAUUSD - tetap disiplin risiko</span></div>
+<div id="disclaimer">Konten edukasi dan observasi pasar, bukan ajakan transaksi. Keputusan dan risiko ada di masing-masing.</div>
+</div>
+
+<div id="panel">
+<h2>Panel Operator</h2>
+<label>Pilihan maskot gratis diam</label>
+<select id="mascotSelect">
+<option value="mascots/mascot-vira-sweater.png|VIRA Sweater Batik">VIRA Sweater Batik - pose joget</option>
+<option value="mascots/mascot-vira.png|VIRA Ungu">VIRA Ungu</option>
+<option value="mascots/mascot-vira-pink.png|VIRA Pink">VIRA Pink - pegang microphone</option>
+<option value="mascots/mascot-vira-biru.png|VIRA Biru">VIRA Biru - jempol ke atas</option>
+<option value="mascots/mascot-vira-emas.png|VIRA Emas">VIRA Emas - melambai</option>
+<option value="mascots/mascot-hawkish.png|Hawkish">Hawkish - elang</option>
+<option value="mascots/mascot-dovish.png|Dovish">Dovish - merpati</option>
+<option value="mascots/mascot-bullish.png|Bullish">Bullish - banteng</option>
+<option value="mascots/mascot-bearish.png|Bearish">Bearish - beruang</option>
+<option value="mascots/logo-perisai-sheriff.png|Perisai Sheriff VM">Perisai Sheriff Emas VM</option>
+<option value="mascots/logo-microphone-emas.png|Microphone Emas">Microphone Emas</option>
+<option value="mascots/lencana-koin-emas.png|Lencana Koin Emas">Lencana Koin Emas</option>
+</select>
+
+<label>Paket gerakan berlangganan</label>
+<select id="paketSelect">
+<optgroup label="Maskot kita">
+<option value="|Diam - Gratis">Diam - Gratis</option>
+<option value="gerak-jalan|1 gerakan kaki berjalan - Rp10rb/bln">1 gerakan: kaki berjalan - Rp10rb/bln</option>
+<option value="gerak-lambai|1 gerakan tangan melambai - Rp10rb/bln">1 gerakan: tangan melambai - Rp10rb/bln</option>
+<option value="gerak-dua|2 gerakan jalan dan lambai - Rp15rb/bln">2 gerakan: jalan + lambai - Rp15rb/bln</option>
+<option value="gerak-joget|Berdansa 3-4 gerakan - Rp20rb/bln">Berdansa 3-4 gerakan - Rp20rb/bln</option>
+</optgroup>
+<optgroup label="Custom foto pengguna, selalu berlangganan">
+<option value="|Custom diam - Rp5rb/bln">Custom diam - Rp5rb/bln</option>
+<option value="gerak-jalan|Custom 1 gerakan - Rp15rb/bln">Custom 1 gerakan - Rp15rb/bln</option>
+<option value="gerak-dua|Custom 2 gerakan - Rp20rb/bln">Custom 2 gerakan - Rp20rb/bln</option>
+<option value="gerak-joget|Custom berdansa - Rp25rb/bln">Custom berdansa - Rp25rb/bln</option>
+</optgroup>
+</select>
+
+<label>Upload foto custom</label>
+<input type="file" id="customUpload" accept="image/*">
+<p class="small">Foto custom langsung masuk paket berlangganan, mulai Rp5rb/bln untuk diam. Gerakan tangan kaki custom dibuatkan dari foto pengguna memakai kostum maskot pilihan.</p>
+
+<label>Teks siaran berjalan</label>
+<input type="text" id="tickerInput" value="Selamat datang di VIRA MID - observasi XAUUSD - tetap disiplin risiko">
+<label class="small"><input type="checkbox" id="agree"> Saya setuju aturan pakai dan bertanggung jawab atas siaran saya sendiri.</label>
+<button id="camBtn" style="width:100%;margin-top:16px;padding:14px;border:0;border-radius:10px;background:#1565c0;color:#fff;font-size:17px;font-weight:bold;cursor:pointer">Kamera Penyiar</button>
+<button id="hudBtn" style="width:100%;margin-top:16px;padding:14px;border:0;border-radius:10px;background:#ef6c00;color:#fff;font-size:17px;font-weight:bold;cursor:pointer">HUD Fullscreen Penyiar</button>
+<button id="siaranBtn" style="width:100%;margin-top:16px;padding:14px;border:0;border-radius:10px;background:#6a1b9a;color:#fff;font-size:17px;font-weight:bold;cursor:pointer">Mode Layar Publish</button>
+<button id="recBtn" disabled>REC - Mulai Rekam</button>
+<p class="small">Saat REC ditekan, pilih tab/window ini untuk direkam. Tekan lagi untuk berhenti, video otomatis terunduh.</p>
+</div>
+
+<script>
+var price=2650,data=[],i;
+for(i=0;i<60;i++){price+=(Math.random()-0.5)*2;data.push(price);}
+var ctx=document.getElementById('chart').getContext('2d');
+function draw(){
+ price+=(Math.random()-0.5)*1.6;data.push(price);data.shift();
+ document.getElementById('price').textContent=price.toFixed(2);
+ document.getElementById('res').textContent=(price+12.5).toFixed(2);
+ document.getElementById('sup').textContent=(price-11.8).toFixed(2);
+ var min=Math.min.apply(null,data)-2,max=Math.max.apply(null,data)+2;
+ ctx.clearRect(0,0,540,360);ctx.strokeStyle='#ffd54a';ctx.lineWidth=4;ctx.beginPath();
+ data.forEach(function(v,n){var x=n/(data.length-1)*520+10;var y=340-(v-min)/(max-min)*320;if(n===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});
+ ctx.stroke();
+}
+draw();setInterval(draw,1000);
+
+var mascotSelect=document.getElementById('mascotSelect');
+var paketSelect=document.getElementById('paketSelect');
+var mascotImg=document.getElementById('mascotImg');
+var mascotLabel=document.getElementById('mascotLabel');
+var customName='';
+function updateMascot(){
+ var m=mascotSelect.value.split('|');
+ var p=paketSelect.value.split('|');
+ if(!customName){mascotImg.src=m[0];}
+ mascotImg.className=p[0];
+ mascotLabel.textContent=(customName||m[1])+' - '+p[1];
+}
+mascotSelect.addEventListener('change',function(){customName='';updateMascot();});
+paketSelect.addEventListener('change',updateMascot);
+document.getElementById('customUpload').addEventListener('change',function(e){
+ if(e.target.files && e.target.files[0]){
+  mascotImg.src=URL.createObjectURL(e.target.files[0]);
+  customName='Maskot Custom';
+  if(paketSelect.selectedIndex<5){paketSelect.selectedIndex=5;}
+  updateMascot();
+ }
+});
+updateMascot();
+
+document.getElementById('tickerInput').addEventListener('input',function(e){
+ document.getElementById('tickerText').textContent=e.target.value;
+});
+var agree=document.getElementById('agree'),recBtn=document.getElementById('recBtn');
+agree.addEventListener('change',function(){recBtn.disabled=!agree.checked;});
+var recorder=null,chunks=[];
+recBtn.addEventListener('click',async function(){
+ if(recorder && recorder.state==='recording'){recorder.stop();return;}
+ try{
+  var stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+  chunks=[];recorder=new MediaRecorder(stream);
+  recorder.ondataavailable=function(e){chunks.push(e.data);};
+  recorder.onstop=function(){
+   stream.getTracks().forEach(function(t){t.stop();});
+   var blob=new Blob(chunks,{type:'video/webm'});
+   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vira-mid-publish.webm';a.click();
+   recBtn.textContent='REC - Mulai Rekam';
+  };
+  recorder.start();recBtn.textContent='STOP - Selesai dan Unduh';
+ }catch(err){alert('Rekaman dibatalkan atau tidak diizinkan browser.');}
+});
+var poseFrames=['mascots/pose-vira-batik-1-turun.png','mascots/pose-vira-batik-2-tengah.png','mascots/pose-vira-batik-3-atas.png','mascots/pose-vira-batik-2-tengah.png'];
+var poseIdx=0;
+setInterval(function(){
+ var p=paketSelect.value.split('|')[0];
+ var m=mascotSelect.value;
+ if(!customName && m.indexOf('mascot-vira-sweater')>=0 && (p==='gerak-lambai'||p==='gerak-dua'||p==='gerak-joget')){
+  mascotImg.src=poseFrames[poseIdx%poseFrames.length];
+  poseIdx++;
+ }
+},280);var siaranBtn=document.getElementById('siaranBtn');
+function toggleSiaran(){
+ document.body.classList.toggle('siaran');
+ if(document.body.classList.contains('siaran')){
+  var st=document.getElementById('stage');
+  if(st.requestFullscreen){st.requestFullscreen();}
+ }else if(document.fullscreenElement){document.exitFullscreen();}
+}
+siaranBtn.addEventListener('click',toggleSiaran);
+document.addEventListener('fullscreenchange',function(){
+ if(!document.fullscreenElement){document.body.classList.remove('siaran');}
+});
+document.addEventListener('keydown',function(e){
+ if(e.target.tagName==='INPUT' || e.target.tagName==='SELECT'){return;}
+ if(e.key==='f' || e.key==='F'){toggleSiaran();}
+ if(e.key==='r' || e.key==='R'){if(!recBtn.disabled){recBtn.click();}}
+});var camStream=null;
+document.getElementById('camBtn').addEventListener('click',async function(){
+ var box=document.getElementById('camBox');
+ if(camStream){
+  camStream.getTracks().forEach(function(t){t.stop();});
+  camStream=null;box.style.display='none';return;
+ }
+ try{
+  camStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+  document.getElementById('camVideo').srcObject=camStream;
+  box.style.display='block';
+ }catch(err){alert('Kamera tidak diizinkan atau tidak ditemukan.');}
+});document.getElementById('hudBtn').addEventListener('click',function(){
+ document.body.classList.toggle('hud');
+});
+setInterval(function(){
+ document.getElementById('hudObs').textContent='XAUUSD '+price.toFixed(2)+' - Resistance '+(price+12.5).toFixed(2)+' - Support '+(price-11.8).toFixed(2);
+},1000);</script>
+</body>
+</html>
+
+
+
+
+
+
+
